@@ -1,0 +1,57 @@
+<mat-sidenav-container class="layout-container">
+    <mat-sidenav #sidenav mode="side" [(opened)]="opened" class="sidebar">
+        <div class="logo-section">
+            <div class="logo-circle">
+                <mat-icon>store</mat-icon>
+            </div>
+            <h2>Mi App</h2>
+            <p>Menú principal</p>
+        </div>
+
+        <!-- El mat-divider es un componente de Angular Material que se utiliza para crear una línea divisoria 
+        entre el titulo de menu y los elementos-->
+        <mat-divider></mat-divider>
+
+        <mat-nav-list>
+            @for (item of menuItems; track item.label) {
+            <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link" class="menu-link">
+                <mat-icon matListItemIcon class="icono">{{ item.icon }}</mat-icon>
+                <span matListItemTitle>{{ item.label }}</span>
+            </a>
+            }
+        </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content-area">
+        <mat-toolbar class="topbar">
+            <button mat-icon-button (click)="sidenav.toggle()">
+                <mat-icon>menu</mat-icon>
+            </button>
+
+            <span class="title">Sistema Angular Material</span>
+
+            <span class="spacer"></span>
+
+            <button mat-icon-button>
+                <mat-icon>notifications</mat-icon>
+            </button>
+
+            <button mat-icon-button>
+                <mat-icon>account_circle</mat-icon>
+            </button>
+        </mat-toolbar>
+
+        <div class="page-content">
+            <div class="welcome-card">
+                <h1>Bienvenido <i class="bi bi-person-raised-hand"></i></h1>
+
+                <!-- El router-outlet es el lugar donde se van a cargar las páginas, es como un contenedor que va a mostrar el contenido de las páginas, y el routerLink es para navegar entre las páginas -->
+                <router-outlet></router-outlet>
+
+            </div>
+        </div>
+    </mat-sidenav-content>
+</mat-sidenav-container>
+
+<!-- El componente app-footer es el que contiene el pie de página, lo llamo aquí para que se muestre en todas las páginas -->
+<app-footer></app-footer>

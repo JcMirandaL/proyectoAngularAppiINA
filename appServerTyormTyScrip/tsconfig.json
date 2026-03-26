@@ -1,0 +1,16 @@
+// tsconfig.json es para configurar el compilador TypeScript
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strictPropertyInitialization" : false,
+    "skipLibCheck": true,
+    "sourceMap": true //para poder usar debug
+  }
+}

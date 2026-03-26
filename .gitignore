@@ -42,3 +42,18 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Env files (nunca subir secretos)
+.env
+.env.local
+.env.*
+
+# Backend dentro del mismo repo
+appServerTyormTyScrip/node_modules/
+appServerTyormTyScrip/dist/
+appServerTyormTyScrip/.env
+appServerTyormTyScrip/.env.local
+appServerTyormTyScrip/.env.*
+
+# Logs del backend
+appServerTyormTyScrip/*.log
