@@ -1,0 +1,111 @@
+<h2 mat-dialog-title class="dialog-title">
+    <mat-icon>
+        {{ data.isModif ? 'edit' : data.usuario ? 'visibility' : 'add_circle' }}
+    </mat-icon>
+
+    <span>
+        {{
+        data.isModif
+        ? 'Modificar Usuario'
+        : data.usuario
+        ? 'Detalle de Usuario'
+        : 'Crear Usuario'
+        }}
+    </span>
+</h2>
+
+<mat-dialog-content class="dialog-content">
+    <form [formGroup]="form" class="usuario-form">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>ID</mat-label>
+            <input matInput formControlName="id" readonly />
+            <mat-icon matSuffix>fingerprint</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nombre Usuario</mat-label>
+            <input matInput formControlName="userName" placeholder="Ej: ...@gmail.com" />
+            <mat-icon matSuffix>person</mat-icon>
+
+            @if (form.get('userName')?.hasError('required') && form.get('userName')?.touched) {
+            <mat-error>El nombre de usuario es obligatorio</mat-error>
+            }
+
+            @if (form.get('userName')?.hasError('minlength')) {
+            <mat-error>Debe tener al menos 6 caracteres</mat-error>
+            }
+
+            @if (form.get('userName')?.hasError('maxlength')) {
+            <mat-error>Máximo 50 caracteres</mat-error>
+            }
+
+            @if (form.get('userName')?.hasError('email')) {
+            <mat-error>Formato de correo electrónico no válido</mat-error>
+            }
+
+            @if (form.get('userName')?.hasError('pattern')) {
+            <mat-error>El nombre de usuario debe ser un correo electrónico válido</mat-error>
+            }
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Contraseña</mat-label>
+            <input 
+                matInput 
+                [type]="showPassword ? 'text' : 'password'" 
+                formControlName="password" 
+                placeholder="Ej: ********" 
+            />
+            <mat-icon 
+                matSuffix (click)="togglePasswordVisibility()" 
+                style="cursor: pointer;"
+                [title]="showPassword ? 'Ocultar Contraseña' : 'Mostrar Contraseña'">
+                {{ showPassword ? 'visibility' : 'visibility_off' }}
+            </mat-icon>
+
+            @if (form.get('password')?.hasError('required') && form.get('password')?.touched) {
+            <mat-error>La contraseña es obligatoria</mat-error>
+            }
+
+            @if (form.get('password')?.hasError('minlength')) {
+            <mat-error>Debe tener al menos 6 caracteres</mat-error>
+            }
+
+            @if (form.get('password')?.hasError('maxlength')) {
+            <mat-error>Máximo 100 caracteres</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Rol</mat-label>
+            <select matNativeControl formControlName="rol">
+                @for (role of roles; track role) {
+                <option [value]="role">{{ role }}</option>
+                }
+            </select>
+            <mat-icon matSuffix>account_circle</mat-icon>
+
+            @if (form.get('rol')?.hasError('required') && form.get('rol')?.touched) {
+            <mat-error>El rol es obligatorio</mat-error>
+            }
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+    <button class="btn" mat-stroked-button mat-dialog-close>
+        <mat-icon>close</mat-icon>
+        Cancelar
+    </button>
+
+    <!--si no hay usuario o si es modo de modificación haga-->
+    @if (!data.usuario || data.isModif) {
+    <button class="btn" mat-raised-button color="primary" [disabled]="form.invalid" (click)="guardar()">
+        <mat-icon>{{ data.isModif ? 'save' : 'add' }}</mat-icon>
+        {{ data.isModif ? 'Guardar' : 'Crear' }}
+    </button>
+    }
+</mat-dialog-actions>
+
+

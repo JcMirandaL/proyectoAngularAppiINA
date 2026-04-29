@@ -11,10 +11,21 @@ export interface LoginModel {
 
 export interface LoginResponse {
     token: string;
+    refreshToken: string;
     rol: string;
     user: {
         id: number;
         userName: string;
         password: string;
     };
+}
+
+export interface RefreshTokenRequest {
+   
+    refreshToken: string;
+}
+
+export interface RefreshTokenResponse{
+    token: string;
+    expiresIn: string;
 }

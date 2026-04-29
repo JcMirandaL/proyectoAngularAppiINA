@@ -1,5 +1,8 @@
 <mat-sidenav-container class="layout-container">
-    <mat-sidenav #sidenav mode="side" [(opened)]="opened" class="sidebar">
+<!-- El menú lateral solo se muestra si el usuario está autenticado, por eso hago esta validación con el 
+    servicio de autenticación, para mostrar u ocultar el menú lateral dependiendo de si el usuario está logueado o no -->
+    @if (authService.isAuthenticated()) {
+    <mat-sidenav #sidenav mode="side" [(opened)]="opened" class="sidebar" >
         <div class="logo-section">
             <div class="logo-circle">
                 <mat-icon>store</mat-icon>
@@ -11,7 +14,9 @@
         <!-- El mat-divider es un componente de Angular Material que se utiliza para crear una línea divisoria 
         entre el titulo de menu y los elementos-->
         <mat-divider></mat-divider>
-
+ 
+        
+        
         <mat-nav-list>
             @for (item of menuItems; track item.label) {
             <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link" class="menu-link">
@@ -19,12 +24,20 @@
                 <span matListItemTitle>{{ item.label }}</span>
             </a>
             }
+        
         </mat-nav-list>
+        
+
+
     </mat-sidenav>
+    } <!-- Cierra la validación del menú lateral, para que solo se muestre si el usuario está autenticado -->
 
     <mat-sidenav-content class="content-area">
         <mat-toolbar class="topbar">
-            <button mat-icon-button (click)="sidenav.toggle()">
+<!--ESTA VALIDACION es para mostrar el botón de menú solo si el usuario está autenticado-->
+            @if (authService.isAuthenticated()) {
+        <!--cuando se hace clic en el botón de menú, se llama al método toggleMenu() del componente -->
+            <button mat-icon-button (click)="toggleMenu()">
                 <mat-icon>menu</mat-icon>
             </button>
 
@@ -39,6 +52,13 @@
             <button mat-icon-button>
                 <mat-icon>account_circle</mat-icon>
             </button>
+
+            <button mat-icon-button (click)="logout()">
+                <mat-icon>logout</mat-icon>
+            </button>
+            
+            }<!-- Cierra la validación del botón de menú, para que solo se muestre si el usuario está autenticado -->
+            
         </mat-toolbar>
 
         <div class="page-content">

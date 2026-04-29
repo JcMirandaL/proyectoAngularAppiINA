@@ -19,4 +19,9 @@ export class UsuarioMapper {
         };
     }
 
+    static toResponseDtoList(entities: Usuario[]): UsuarioResponseDto[] {
+        //mapeo cada entidad de la lista a un DTO usando el metodo toResponseDto y retorno la lista de DTOs
+        return entities.map(this.toResponseDto);
+    }
+
 }

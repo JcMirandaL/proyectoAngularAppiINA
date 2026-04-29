@@ -17,5 +17,10 @@ ROUTES.post("/login", validateRequest({
     //uso el DTO para validar el body de la peticion de login con validateRequest
     body: loginDto
 }), AuthController.login); //ruta para el login de usuarios
+
+
+//ruta para refrescar el token de autenticacion usando el refresh token
+ROUTES.post("/refresh", AuthController.refresh); 
+
     
 export default ROUTES; //exporto las rutas para usarlas en otro lado

@@ -50,4 +50,9 @@ ROUTES.delete("/:id",
     }), ClientesController.eliminarCliente); 
 
 
+//ruta para verificar si el telefono del cliente ya existe, con el telefono 
+//como parametro en la url
+ROUTES.get("/checkPhone",
+    ClientesController.checkPhone)
+
 export default ROUTES; //exporto las rutas para usarlas en otro lado

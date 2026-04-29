@@ -8,6 +8,9 @@ import { FormBuilder, Validators } from '@angular/forms';
 //para crear el formulario de login y validar los campos, como el email y la contraseña
 import { inject } from '@angular/core'; 
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../service/authServices';
+import { LoginModel } from '../../../models/loginModel';
+import { Router } from '@angular/router';
 //El inject es para poder inyectar el formbuilder en la clase del login, para poder crear el formulario de login
 
 @Component({
@@ -25,7 +28,14 @@ import { CommonModule } from '@angular/common';
 //la validación de los campos, etc.
 export class Login {
 
+  //inyeccion de dependencia para acceder al objeto y usar los metohs del servicio de autenticación, como el login, el logout, etc.
+  private authService = inject(AuthService);
+
+  private router = inject(Router); // Inyección del Router para redireccionar después del login exitoso
+
   //esta variable es para inyectar el formbuilder, para poder crear el formulario de login
+  //el formbuilder es una clase que nos permite crear formularios de manera más sencilla, 
+  //y nos permite validar los campos de manera más fácil, como el email y la contraseña, etc.
   private fb = inject(FormBuilder);
 
   //esta variable es el formulario de login, lo creo con el formbuilder, y le digo que tiene dos campos, email y password, 
@@ -41,17 +51,33 @@ export class Login {
   });
 
 
-  login() {
+  login(): void {
     //aquí va la lógica para hacer el login, como por ejemplo, llamar a la api para verificar el email y la contraseña, etc.
 
+    //valid es para verificar que el formulario de login es válido, es decir, que los campos cumplen con las validaciones que le puse, como el email es requerido y tiene que ser un email válido, y el campo password es requerido y tiene que tener al menos 6 caracteres
     if (this.loginForm.valid) {
 
-      //desestructuro el formulario de login para obtener el email y la contraseña, y así poder enviarlos a la api para verificar si son correctos, y si lo son, entonces hacer el login, y si no lo son, entonces mostrar un mensaje de error
-      const { userName, password } = this.loginForm.value;
-
-      //console para mostrar el email y la contraseña en la consola, para verificar que se están obteniendo correctamente del formulario de login
-      console.log(this.loginForm.value);
+      //una suscripcion en angular es para escuchar los cambios que ocurren en un observable, 
+      //en este caso el observable es el resultado del login, que es una llamada asincrona a la api, 
+      //la suscripcion escucha y espera la respuesta de la api, y cuando llega la respuesta, 
+      //ejecuta el bloque de código que le puse en el next, que es para manejar la respuesta exitosa del login
+      this.authService.login(this.loginForm.value as LoginModel).subscribe({
+        //la respuesta es de tipo observable y LoginResponse q esta en authServices
+        next: (response) => {
+          this.authService.saveSession(response); // Guardar la sesión después de un login exitoso
+          
+          //redireccion a la pagina de inicio dashboard
+          this.router.navigate(['/dashboard'], { replaceUrl: true }); // Reemplaza la URL actual para evitar que el usuario pueda volver al login con el botón de atrás del navegador;
+           
+        },
+        error: (error) => {
+          // Manejar el error del login
+          console.error('Error de autenticación:', error);
+        }
+      });
     }
   }
+
+
 
 }

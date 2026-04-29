@@ -1,0 +1,35 @@
+
+table {
+  width: 100%;
+}
+
+.mat-mdc-form-field {
+  font-size: 14px;
+  width: 100%;
+}
+
+td, th {
+  width: 25%;
+}
+
+
+button.btn {
+  margin-bottom: 16px;
+  background-color: #244786;
+  color: white;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  border-radius: 8px;
+  width: 110px;
+
+}
+
+button.btn:hover{
+  background-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 8px 0 20px rgba(0, 0, 0, 0.15);
+  color: black;
+
+}
+
+button.btn:focus {
+    border: black solid 2px;
+}

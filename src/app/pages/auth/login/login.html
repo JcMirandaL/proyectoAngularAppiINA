@@ -12,6 +12,8 @@
                     <mat-error *ngIf="loginForm.get('userName')?.hasError('required')">
                         El correo electrónico es obligatorio
                     </mat-error>
+
+                    <!-- el ngIf es para mostrar o ocultar el mensaje de error -->
                     <mat-error *ngIf="loginForm.get('userName')?.hasError('email')">
                         Ingresa un correo electrónico válido
                     </mat-error>
@@ -33,7 +35,10 @@
         </mat-card-content>
 
         <mat-card-actions>
-            <button mat-raised-button color="primary" class="full-width" [disabled]="loginForm.invalid"
+<!--EL .invalid es para deshabilitar el botón si el formulario es inválido-->
+            <button mat-raised-button color="primary" 
+            class="full-width" [disabled]="loginForm.invalid"
+        
                 (click)="login()">
                 Iniciar Sesión
             </button>

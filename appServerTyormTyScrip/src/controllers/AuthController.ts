@@ -66,15 +66,25 @@ export class AuthController {
     // COMO ESTA en las rutas del archivo routes EL MIDDLEWARE DE checkJWT PARA VALIDAR EL TOKEN Y VOLVERLO A COLOCAR EN EL HEADER,
     //  MANUALMENTE EN POSTMAN O AUTOMATICAMENTE EN EL FRONTEND SI LO IMPLEMENTO ASI.
 
-            //devolver token por header no por body xq es mas seguro, si lo quiero devolver por el body lo pongo abajo en el json junto con el rol
-            res.setHeader("token", token); //setHeader para agregar un header a la respuesta con el token de autenticacion
-            //el token lo peudo guardar en el localstorage del navegador en el frontend para usarlo en las peticiones de autenticacion
+            const refreshToken = jwt.sign(
+                //payload del refresh token, le agrego un campo type para diferenciarlo del token de acceso
+                { userId: usuario.id, type: "refresh" }, 
+                config.jwtSecret,
+                // tiempo de expiracion del refresh token 7 dias en este caso
+                { expiresIn: "7d" } 
+            );
 
+            
             //devuelvo un mensaje de exito 200 (ok)
-            //ademas del rol del usuario para qque sepa su rol en el frontend y q puede o no hacer
+            //ademas del token, usuario y rol del usuario para qque sepa su rol en el frontend y q puede o no hacer
             return res.status(200).json({ 
-                //el rol del usuario
-                message: "Autenticación exitosa.", rol: usuario.rol 
+                token,
+                refreshToken, 
+                rol: usuario.rol,
+                user: {
+                    id: usuario.id,
+                    userName: usuario.userName
+                }
             });
 
 
@@ -86,5 +96,46 @@ export class AuthController {
             });
         }
     };
-    
+
+
+
+    /**
+   * REFRESH: Genera nuevo access token usando el refresh token
+   * Se llama automáticamente cuando el access token expira
+   */
+  static refresh = async (req: Request, res: Response) => {
+    try {
+      const { refreshToken } = req.body;
+
+      if (!refreshToken) {
+        return res.status(401).json({ message: "Refresh token requerido" });
+      }
+
+      // ✅ Validar que el refresh token sea válido
+      const decoded = jwt.verify(
+        refreshToken,
+        config.jwtSecret
+      ) as any;
+
+      if (decoded.type !== "refresh") {
+        return res.status(401).json({ message: "Token inválido" });
+      }
+
+      // ✅ Generar nuevo access token
+      const newAccessToken = jwt.sign(
+        { userId: decoded.userId },
+        config.jwtSecret,
+        { expiresIn: "3m" }
+      );
+
+      return res.status(200).json({
+        accessToken: newAccessToken,
+        expiresIn: "3m",
+      });
+    } catch (error) {
+      return res.status(401).json({ message: "Refresh token expirado o inválido" });
+    }
+  };
+  
+  
 }

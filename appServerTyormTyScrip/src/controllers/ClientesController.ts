@@ -223,6 +223,34 @@ class ClientesController {
             });
         }
     }
+
+
+
+    static checkPhone = async (req: Request, res: Response) => {
+        try {
+            //desestructuro el telefono de los query params de la url para obtener 
+            // el telefono a verificar
+            const { telefono } = req.query;
+
+            const repositorioClente = AppDataSource.getRepository(Clientes);
+
+            const telefonoExistente = await repositorioClente.findOneBy({    
+                estado: true, //solo verifico entre los clientes activos
+                //lo casteo a string xq cuando se destructura desde req.query
+                //TS no sabe que tipo de dato es, entonces lo casteo a string 
+                //para poder usarlo en la consulta a la base de datos
+                telefono: telefono as string 
+              });
+
+            return res.status(200).json(!!telefonoExistente); //devuelvo true si el telefono no existe y false si el telefono ya existe en la base de datos
+        } catch (error) {
+            return res.status(400).json({
+                message: "Error al verificar el teléfono" + ": " + (error as Error).message.toUpperCase()
+            });
+        }
+    }
+
+
 }
 
 // exporto el controlador para usarlo en otro lado, para poder acceder a los metodos del controlador desde las rutas

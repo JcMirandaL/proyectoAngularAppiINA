@@ -14,8 +14,19 @@ export const checkJWT = (req: Request, res: Response, next: NextFunction) => {
     //logica para validar el token jwt
     //el token se envia al servidor por el header en el campo key y value
 
-    //obtengo el token del request del header, lo casteo a string xq el header puede ser string o string[] o undefined
-    const token = req.headers["token"] as string | undefined; 
+    //el token se envia en el header de la peticion con el key "authorization" 
+    //y el value es el token de autenticacion, se puede enviar el token 
+    // con el prefijo "Bearer " seguido del token, por ejemplo: 
+    //"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTY4ODQyODg0OSwiZXhwIjoxNjg4NDI5MDQ5fQ.7s8n3j8v9z5x6y7z8a9b0c1d2e3f4g5h6i7j8k9l0m" 
+    //pero el prefijo "Bearer " es opcional y no afecta la validacion del token, 
+    //lo importante es que el token se envie en el header con el key "authorization" 
+    // y el value sea el token de autenticacion, si se envia con el prefijo "Bearer " 
+    // se puede eliminar el prefijo antes de validar el token, por ejemplo: 
+    // const token = authHeader.replace("Bearer ", "") para eliminar el prefijo 
+    // "Bearer " y obtener solo el token de autenticacion para validarlo con jwt.verify
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.replace("Bearer ", "");
+
 
     //si no hay token, retorno un error 401 (unauthorized)
     if (!token) {

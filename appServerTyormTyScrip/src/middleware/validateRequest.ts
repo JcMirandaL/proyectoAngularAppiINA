@@ -50,7 +50,7 @@ async function validatePart(
   //la clase del dto para validar
   DtoClass: new () => object,
   //opciones de validacion opcionales
-  options = { whitelist: true, forbidNonWhitelisted: true }
+  options = { whitelist: true, forbidNonWhitelisted: false }
 
 ) {
   //convierto el valor plano a una instancia de la clase del dto

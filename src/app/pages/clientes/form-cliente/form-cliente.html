@@ -1,0 +1,101 @@
+<form [formGroup]="createClienteForm" class="cliente-form">
+    <mat-card class="cliente-card">
+        <mat-card-header>
+            <mat-card-title>Crear Cliente <i class="bi bi-person-fill-add"></i>
+                
+            </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <!--campo para nombre-->
+            <div class="form-field">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Nombre</mat-label>
+                    <input matInput formControlName="nombre" type="text" placeholder="Nombre completo" />
+
+                    @if (createClienteForm.get('nombre')?.hasError('required')) {
+                        <mat-error>El nombre es obligatorio</mat-error>
+                    }
+
+                    @if (createClienteForm.get('nombre')?.hasError('maxlength')) {
+                        <mat-error>El nombre no puede tener más de 100 caracteres</mat-error>
+                    }
+                </mat-form-field>
+            </div>
+
+            <!--campo para telefono-->
+            <div class="form-field">
+                <mat-form-field appearance="outline" class="full-width">
+
+                    <mat-label>Telefono</mat-label>
+                    <input matInput formControlName="telefono" type="text" placeholder="0000-0000" />
+
+                </mat-form-field>
+            </div>
+
+
+            <!--campo para correo electrónico-->
+            <div class="form-field">
+                <mat-form-field appearance="outline" class="full-width">
+
+                    <!--muestra el label del campo-->
+                    <mat-label>Correo Electrónico</mat-label>
+                    <!--el formControlName es para vincular el campo del formulario reactivo con el 
+                        campo del formulario en el componente .ts, para que se pueda validar el campo y 
+                        mostrar los mensajes de error correspondientes-->
+                    <input matInput formControlName="email" type="email" placeholder="aaa@ejemplo.com" />
+
+                    @if (createClienteForm.get('email')?.hasError('required')) {
+                        <mat-error>El correo electrónico es obligatorio</mat-error>
+                    }
+
+                    @if (createClienteForm.get('email')?.hasError('email')) {
+                        <mat-error>Ingresa un correo electrónico válido</mat-error>
+                    }
+
+                    @if (createClienteForm.get('email')?.hasError('maxlength')) {
+                        <mat-error>El correo electrónico no puede tener más de 100 caracteres</mat-error>
+                    }
+
+                    @if (createClienteForm.get('email')?.hasError('pattern')) {
+                        <mat-error>
+                            El correo electrónico no tiene un formato válido (Debe tener
+                            almenos un carácter antes de la @, seguido de un dominio válido,
+                            y una extensión de al menos 2 caracteres)
+                        </mat-error>
+                    }
+
+                </mat-form-field>
+            </div>
+
+
+        </mat-card-content>
+
+
+
+
+        <mat-card-actions style="gap: 12px">
+
+            <button 
+            mat-raised-button color="primary" 
+            class="full-width" 
+            type="button"
+            routerLink="/listaClientes">
+            
+            Cancelar
+        
+            </button>
+
+<!--EL .invalid es para deshabilitar el botón si el formulario es inválido-->
+            <button 
+            mat-raised-button color="primary"  
+            class="full-width" [disabled]="createClienteForm.invalid"
+            (click)="createCliente()">
+            
+            Crear Cliente
+        
+            </button>
+
+        </mat-card-actions>
+    </mat-card>
+</form>

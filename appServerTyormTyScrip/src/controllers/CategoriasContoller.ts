@@ -216,7 +216,8 @@ class CategoriaController {
              });
 
             //valido si existe una categoria con el mismo nombre y que no sea la misma que estoy actualizando
-            if (nombreExistente) {
+            //diferente id, lo casteo xq siempre viene como string desde req.params
+            if (nombreExistente && nombreExistente.id !== Number(id)) {
                 return res.status(400).json({
                     message: `Ya existe una categoria con ese nombre, debe ser diferente`,
                 });

@@ -5,7 +5,6 @@ import helmet from "helmet"; //import para poder usar helmet
 
 //cuando se importa un framework se hace entre llaves xq traee varioas cosas
 import {AppDataSource} from "./data-source" //el appDataSource es la conexion a la base de datos Y FROM data-source es la ruta del archivo dat
-import { STATUS_CODES } from "node:http"; //importo los codigos de estado http de nodejs
 import ROUTES from "./routes"; //importo las rutas principales de la aplicacion(LA VARIABLE ROUTES VIENE DE routes/index.ts DONDE SE DEFINEN LAS RUTAS PRINCIPALES DE LA APLICACION)
 
 

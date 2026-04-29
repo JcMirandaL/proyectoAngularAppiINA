@@ -9,4 +9,5 @@ import { Home } from "./pages/home/home";
 })
 export class App {
   protected readonly title = signal('inaAppAngular');
+  
 }
